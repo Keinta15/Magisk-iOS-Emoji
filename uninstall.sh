@@ -35,10 +35,8 @@ fi
 if [ -f "$OURFONT" ]; then
     FONT_SIZE=$(stat -c%s "$OURFONT" 2>/dev/null)
     if [ -n "$FONT_SIZE" ] && [ "$FONT_SIZE" -gt 1000000 ]; then
-        for base in /data/data /data/user/0; do
-            find "$base" -type f -size "${FONT_SIZE}c" 2>/dev/null | while read -r f; do
-                remove_file "$f"
-            done
+        find /data/data -type f -iname "*emoji*.ttf" -size "${FONT_SIZE}c" 2>/dev/null | while read -r f; do
+            remove_file "$f"
         done
     fi
 fi
