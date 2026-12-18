@@ -139,7 +139,7 @@ replace_emoji_fonts() {
     fi
 
     # Find all .ttf files containing "Emoji" in their names
-    EMOJI_FONTS=$(find /data/data /data/user/0 -iname "*emoji*.ttf" 2>/dev/null)
+    EMOJI_FONTS=$(find /data/data -iname "*emoji*.ttf" 2>/dev/null)
 
     if [ -z "$EMOJI_FONTS" ]; then
         log "INFO: No emoji fonts found to replace. Skipping."
