@@ -3,6 +3,9 @@
 # Module directory (where the script is located)
 MODPATH=${0%/*}
 
+# Log script header (the version is read from module.prop so it never goes stale)
+MOD_VERSION=$(sed -n 's/^version=//p' "$MODPATH/module.prop" 2>/dev/null)
+
 # Logging configuration
 LOGFILE="$MODPATH/service.log" # Log file
 MAX_LOG_SIZE=$((5 * 1024 * 1024)) # 5 MB
@@ -107,7 +110,7 @@ service_exists() {
 
 # Log script header
 log "================================================"
-log "iOS Emoji 18.4 service.sh Script"
+log "iOS Emoji ${MOD_VERSION:-module} service.sh Script"
 log "Brand: $(getprop ro.product.brand)"
 log "Device: $(getprop ro.product.model)"
 log "Android Version: $(getprop ro.build.version.release)"
