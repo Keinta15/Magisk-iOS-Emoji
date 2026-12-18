@@ -295,11 +295,15 @@ log "INFO: Cleaning up leftover font files..."
         log "INFO: Removed $DATA_FONTS_DIR"
     fi
 
-    find /data -type d -path "*$GMS_FONT_DIR_PATTERN*" 2>/dev/null | while read dir; do
-        if rm -rf "$dir"; then
-            log "INFO: Removed GMS font directory: $dir"
-        else
-            log "ERROR: Failed removing: $dir"
+    for base in /data/data /data/user/*; do
+        [ -d "$base" ] || continue
+        gmsdir="$base/$GMS_FONT_DIR_PATTERN"
+        if [ -d "$gmsdir" ]; then
+            if rm -rf "$gmsdir"; then
+                log "INFO: Removed GMS font directory: $gmsdir"
+            else
+                log "ERROR: Failed removing: $gmsdir"
+            fi
         fi
     done
 }
