@@ -16,14 +16,25 @@ ui_print "*************************************"
 ui_print "*          iOS Emoji 26.4           *"
 ui_print "*************************************"
 
-# KernelSU 3.x / APatch only mount /system files of modules when a metamodule
-# (e.g. meta-overlayfs) is installed. Without one, the system emoji font is
-# NOT replaced and only the Facebook/Messenger in-app copy will work.
+has_metamodule() {
+    [ -d /data/adb/metamodule ] && return 0
+    grep -qiE '^[[:space:]]*metamodule[[:space:]]*=[[:space:]]*(1|true)[[:space:]]*$' \
+        /data/adb/modules/*/module.prop 2>/dev/null
+}
+
 if [ "$KSU" = "true" ] || [ "$APATCH" = "true" ]; then
-    if [ ! -e /data/adb/metamodule ]; then
-        ui_print "! No metamodule detected."
-        ui_print "! Install a metamodule (e.g. meta-overlayfs), then reinstall"
-        ui_print "! this module, or the system emoji will stay unchanged."
+    if ! has_metamodule; then
+        if [ -e /data/adb/ios_emoji_no_metamodule_ok ]; then
+            ui_print "- No metamodule found; continuing because the opt-out file exists."
+        else
+            ui_print "- No metamodule found (e.g. meta-overlayfs)."
+            ui_print "- Your root solution mounts module system/ files only through a"
+            ui_print "  metamodule, so the system emoji font could not be replaced."
+            ui_print "- Install a metamodule, reboot, then flash this module again."
+            ui_print "- On an older build with built-in mounting? Create"
+            ui_print "  /data/adb/ios_emoji_no_metamodule_ok and flash again."
+            abort "- Installation stopped: no metamodule detected."
+        fi
     fi
 fi
 
