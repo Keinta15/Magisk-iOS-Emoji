@@ -42,8 +42,12 @@ if [ -f "$OURFONT" ]; then
 fi
 
 # 3. Restore permissions of the Messenger font directories that were chmod 000
-for d in /data/data/com.facebook.orca/files/fonts /data/user/0/com.facebook.orca/files/fonts; do
-    [ -d "$d" ] && chmod 771 "$d"
+pkgdir="/data/data/com.facebook.orca"
+owner=$(stat -c %u:%g "$pkgdir" 2>/dev/null)
+for d in "$pkgdir/files/fonts" "/data/user/0/com.facebook.orca/files/fonts"; do
+    [ -d "$d" ] || continue
+    [ -n "$owner" ] && chown "$owner" "$d" 2>/dev/null
+    chmod 700 "$d" 2>/dev/null
 done
 
 # 4. Re-enable the GMS font services for all users
