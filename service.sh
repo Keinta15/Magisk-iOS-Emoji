@@ -86,7 +86,7 @@ log() {
     # Check if log file exists and is too large
     if [ -f "$LOGFILE" ] && [ $(stat -c%s "$LOGFILE") -gt $MAX_LOG_SIZE ]; then
         # Rotate logs
-        for i in $(seq $MAX_LOG_FILES -1 1); do
+        for i in $(seq $((MAX_LOG_FILES - 1)) -1 1); do
             if [ -f "$LOGFILE.$i" ]; then
                 mv "$LOGFILE.$i" "$LOGFILE.$((i+1))"
             fi
