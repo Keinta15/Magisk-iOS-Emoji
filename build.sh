@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build a flashable module zip from this directory.
-# Usage: ./build.sh            -> dist/<id>-<version>.zip
+# Usage: ./build.sh            -> dist/Magisk_<id>_<version>.zip
 set -eu
 
 cd "$(dirname "$0")"
@@ -30,7 +30,7 @@ version=$(sed -n 's/^version=//p' module.prop | tr -d '\r')
 
 chmod 755 customize.sh service.sh uninstall.sh action.sh
 
-out="dist/${id}-${version}.zip"
+out="dist/Magisk_${id}_${version#v}.zip"
 mkdir -p dist
 rm -f "$out"
 
